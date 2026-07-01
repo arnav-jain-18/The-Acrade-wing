@@ -1,0 +1,39 @@
+.wam-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 14px;
+}
+
+.hole{
+  background: var(--bg-inset);
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.hole::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 100%, rgba(0,0,0,0.5), transparent 70%);
+}
+
+.mole{
+  position: absolute;
+  left: 50%; bottom: -100%;
+  width: 70%; height: 70%;
+  transform: translateX(-50%);
+  font-size: 2.6rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: bottom 0.15s ease-out;
+}
+
+.hole.up .mole{ bottom: 6%; }
+.hole.hit .mole{ filter: brightness(1.6); }
+
+@media (max-width: 420px){
+  .wam-grid{ grid-template-columns: repeat(3, 78px); grid-template-rows: repeat(3, 78px); }
+}

@@ -1,0 +1,35 @@
+.board{
+  display: grid;
+  grid-template-columns: repeat(3, 96px);
+  grid-template-rows: repeat(3, 96px);
+  gap: 8px;
+}
+
+.cell{
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--teal);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.cell:hover{ background: var(--bg-panel-raised); }
+.cell.x{ color: var(--teal); }
+.cell.o{ color: var(--coral); }
+
+.cell.win{
+  background: var(--amber-dim);
+  color: var(--amber);
+}
+
+@media (max-width: 420px){
+  .board{ grid-template-columns: repeat(3, 78px); grid-template-rows: repeat(3, 78px); }
+  .cell{ font-size: 2rem; }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrom — The Arcade Wing</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-topbar">
+    <a class="back-link" href="../../index.html">&larr; Back to Arcade</a>
+    <div class="game-title"><span class="icon">⚪</span> Carrom</div>
+    <div style="width:110px"></div>
+  </div>
+
+  <div class="game-stage">
+    <div class="hud">
+      <div class="stat"><strong id="score-w">0</strong><span>White (P1)</span></div>
+      <div class="stat"><strong id="score-b">0</strong><span>Black (P2)</span></div>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn btn-primary" id="reset-btn">New Game</button>
+    </div>
+
+    <div class="panel">
+      <canvas id="board" width="500" height="500"></canvas>
+    </div>
+
+    <p class="howto" id="status-line"><strong>White's turn.</strong> Click and drag from the striker,
+      pull back, then release to shoot — like a slingshot. Pocket your own coins to score and go again.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

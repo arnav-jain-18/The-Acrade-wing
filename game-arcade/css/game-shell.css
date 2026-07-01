@@ -1,0 +1,306 @@
+/* ==========================
+   GAME UI + ANIMATIONS
+========================== */
+
+/* ---------- Keyframes ---------- */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(.75);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes glow {
+  0%,100% {
+    box-shadow: 0 0 12px rgba(82,255,223,.2);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(82,255,223,.65);
+  }
+}
+
+@keyframes pulse {
+  0%,100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* ---------- Layout ---------- */
+
+.game-shell{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+.game-topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:16px 5vw;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+  animation:fadeUp .8s ease;
+}
+
+.back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:.8rem;
+  color:var(--text-muted);
+  padding:8px 14px;
+  border:1px solid var(--border-strong);
+  border-radius:999px;
+  transition:all .35s ease;
+}
+
+.back-link:hover{
+  color:var(--bg-deep);
+  background:var(--teal);
+  border-color:var(--teal);
+  transform:translateX(-5px);
+  box-shadow:0 0 20px rgba(82,255,223,.4);
+}
+
+.game-title{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.3rem;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  animation:float 4s ease-in-out infinite;
+}
+
+.game-title .icon{
+  font-size:1.4rem;
+}
+
+.game-stage{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:32px 5vw 56px;
+  gap:22px;
+  animation:fadeUp 1s ease;
+}
+
+/* ---------- Panel ---------- */
+
+.panel{
+  background:linear-gradient(180deg,var(--bg-panel-raised),var(--bg-panel));
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-cabinet);
+  padding:24px;
+  animation:popIn .8s ease;
+  transition:transform .3s, box-shadow .3s;
+}
+
+.panel:hover{
+  transform:translateY(-4px);
+  box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+/* ---------- HUD ---------- */
+
+.hud{
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+  justify-content:center;
+  font-family:var(--font-mono);
+}
+
+.hud .stat{
+  text-align:center;
+  min-width:84px;
+  animation:fadeUp .8s ease;
+  transition:transform .3s;
+}
+
+.hud .stat:hover{
+  transform:translateY(-6px);
+}
+
+.hud .stat strong{
+  display:block;
+  font-size:1.5rem;
+  color:var(--amber);
+}
+
+.hud .stat span{
+  font-size:.68rem;
+  color:var(--text-faint);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn{
+  font-family:var(--font-mono);
+  font-size:.8rem;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  padding:10px 20px;
+  border-radius:999px;
+  border:1px solid var(--border-strong);
+  background:transparent;
+  color:var(--text-primary);
+  cursor:pointer;
+  transition:all .3s ease;
+}
+
+.btn:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+.btn:active{
+  transform:scale(.95);
+}
+
+.btn-primary{
+  background:var(--teal);
+  color:var(--bg-deep);
+  border-color:var(--teal);
+  animation:glow 2s infinite;
+}
+
+.btn-primary:hover{
+  background:#4fe4d0;
+  animation:none;
+}
+
+.btn-amber{
+  background:var(--amber);
+  color:var(--bg-deep);
+  border-color:var(--amber);
+  animation:pulse 2.5s infinite;
+}
+
+/* ---------- Controls ---------- */
+
+.controls-row{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* ---------- Instructions ---------- */
+
+.howto{
+  max-width:60ch;
+  color:var(--text-muted);
+  font-size:.86rem;
+  text-align:center;
+  line-height:1.6;
+  animation:fadeUp 1.2s ease;
+}
+
+.howto strong{
+  color:var(--text-primary);
+}
+
+/* ---------- Canvas ---------- */
+
+canvas{
+  border-radius:var(--radius-md);
+  background:var(--bg-inset);
+  display:block;
+  touch-action:none;
+  animation:fadeUp 1s ease;
+  transition:transform .3s, box-shadow .3s;
+}
+
+canvas:hover{
+  transform:scale(1.01);
+  box-shadow:0 0 35px rgba(82,255,223,.25);
+}
+
+/* ---------- Overlay ---------- */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(15,12,25,.82);
+  backdrop-filter:blur(4px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+  animation:fadeIn .4s ease;
+}
+
+.overlay.hidden{
+  display:none;
+}
+
+.overlay-card{
+  background:var(--bg-panel-raised);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-lg);
+  padding:36px 40px;
+  text-align:center;
+  max-width:90vw;
+  animation:popIn .45s ease;
+}
+
+.overlay-card h2{
+  font-family:var(--font-display);
+  font-size:1.8rem;
+  margin:0 0 10px;
+}
+
+.overlay-card p{
+  color:var(--text-muted);
+  margin:0 0 22px;
+}

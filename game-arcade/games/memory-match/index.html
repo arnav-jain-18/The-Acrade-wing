@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Match — The Arcade Wing</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-topbar">
+    <a class="back-link" href="../../index.html">&larr; Back to Arcade</a>
+    <div class="game-title"><span class="icon">🃏</span> Memory Match</div>
+    <div style="width:110px"></div>
+  </div>
+
+  <div class="game-stage">
+    <div class="hud">
+      <div class="stat"><strong id="moves">0</strong><span>Moves</span></div>
+      <div class="stat"><strong id="time">0:00</strong><span>Time</span></div>
+      <div class="stat"><strong id="best">–</strong><span>Best Moves</span></div>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn btn-primary" id="reset-btn">New Game</button>
+    </div>
+
+    <div class="panel">
+      <div class="memory-grid" id="grid"></div>
+    </div>
+
+    <p class="howto">Flip two cards at a time. Find every matching pair in as few moves as possible.</p>
+  </div>
+</div>
+
+<div class="overlay hidden" id="win-overlay">
+  <div class="overlay-card">
+    <h2>All Paired Up! 🎉</h2>
+    <p id="win-stats"></p>
+    <button class="btn btn-primary" id="win-restart">Play Again</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

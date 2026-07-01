@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2048 — The Arcade Wing</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-topbar">
+    <a class="back-link" href="../../index.html">&larr; Back to Arcade</a>
+    <div class="game-title"><span class="icon">🔢</span> 2048</div>
+    <div style="width:110px"></div>
+  </div>
+
+  <div class="game-stage">
+    <div class="hud">
+      <div class="stat"><strong id="score">0</strong><span>Score</span></div>
+      <div class="stat"><strong id="best">0</strong><span>Best</span></div>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn btn-primary" id="reset-btn">New Game</button>
+    </div>
+
+    <div class="panel">
+      <div class="grid-2048" id="grid"></div>
+    </div>
+
+    <p class="howto"><strong>Arrow keys</strong> or <strong>swipe</strong> to slide tiles. Matching tiles merge — reach 2048 to win.</p>
+  </div>
+</div>
+
+<div class="overlay hidden" id="over-overlay">
+  <div class="overlay-card">
+    <h2 id="over-title">Game Over</h2>
+    <p id="over-score"></p>
+    <button class="btn btn-primary" id="over-restart">Try Again</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

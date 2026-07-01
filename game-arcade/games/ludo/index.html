@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ludo — The Arcade Wing</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-topbar">
+    <a class="back-link" href="../../index.html">&larr; Back to Arcade</a>
+    <div class="game-title"><span class="icon">🎲</span> Ludo</div>
+    <div style="width:110px"></div>
+  </div>
+
+  <div class="game-stage">
+    <div class="controls-row" id="player-select">
+      <span class="howto" style="margin:0">Players:</span>
+      <button class="btn" data-count="2">2</button>
+      <button class="btn" data-count="3">3</button>
+      <button class="btn btn-primary" data-count="4">4</button>
+    </div>
+
+    <div class="hud" id="turn-hud"></div>
+
+    <div class="panel">
+      <canvas id="board" width="468" height="468"></canvas>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn btn-amber" id="roll-btn">Roll Dice</button>
+      <span class="mono" id="dice-value" style="font-size:1.4rem;min-width:2ch;text-align:center">–</span>
+      <button class="btn" id="reset-btn">Restart</button>
+    </div>
+
+    <p class="howto" id="status-line">You are <strong style="color:var(--coral)">Red</strong>. Roll a six to
+      bring a token out of the yard. Click a highlighted token to move it.</p>
+  </div>
+</div>
+
+<div class="overlay hidden" id="win-overlay">
+  <div class="overlay-card">
+    <h2 id="win-title">Winner!</h2>
+    <p>Restart to play another race.</p>
+    <button class="btn btn-primary" id="win-restart">Play Again</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake &amp; Ladder — The Arcade Wing</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-topbar">
+    <a class="back-link" href="../../index.html">&larr; Back to Arcade</a>
+    <div class="game-title"><span class="icon">🪜</span> Snake &amp; Ladder</div>
+    <div style="width:110px"></div>
+  </div>
+
+  <div class="game-stage">
+    <div class="controls-row" id="player-select">
+      <span class="howto" style="margin:0">Players:</span>
+      <button class="btn" data-count="2">2</button>
+      <button class="btn" data-count="3">3</button>
+      <button class="btn btn-primary" data-count="4">4</button>
+    </div>
+
+    <div class="hud" id="turn-hud"></div>
+
+    <div class="panel">
+      <div class="sl-board" id="board"></div>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn btn-amber" id="roll-btn">Roll Dice</button>
+      <span class="mono" id="dice-value">–</span>
+      <button class="btn" id="reset-btn">Restart</button>
+    </div>
+
+    <p class="howto" id="status-line">Roll the dice — land exactly on 100 to win. Ladders boost you up, snakes send you down.</p>
+  </div>
+</div>
+
+<div class="overlay hidden" id="win-overlay">
+  <div class="overlay-card">
+    <h2 id="win-title">Winner!</h2>
+    <p>Restart to play another race.</p>
+    <button class="btn btn-primary" id="win-restart">Play Again</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

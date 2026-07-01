@@ -1,0 +1,28 @@
+.board{
+  display: grid;
+  grid-template-columns: repeat(7, 48px);
+  grid-template-rows: repeat(6, 48px);
+  gap: 6px;
+  background: var(--bg-inset);
+  padding: 10px;
+  border-radius: var(--radius-md);
+}
+
+.cell{
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.col-hover:hover{ background: rgba(255,255,255,0.09); }
+
+.cell.r{ background: var(--coral); box-shadow: 0 0 10px rgba(255,92,122,0.5); }
+.cell.y{ background: var(--amber); box-shadow: 0 0 10px rgba(245,166,35,0.5); }
+.cell.win{ outline: 2px solid var(--teal); }
+
+@media (max-width: 460px){
+  .board{ grid-template-columns: repeat(7, 38px); grid-template-rows: repeat(6, 38px); }
+  .cell{ width: 38px; height: 38px; }
+}

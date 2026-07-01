@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe — The Arcade Wing</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-topbar">
+    <a class="back-link" href="../../index.html">&larr; Back to Arcade</a>
+    <div class="game-title"><span class="icon">✕</span> Tic Tac Toe</div>
+    <div style="width:110px"></div>
+  </div>
+
+  <div class="game-stage">
+    <div class="hud">
+      <div class="stat"><strong id="score-x">0</strong><span>Player X</span></div>
+      <div class="stat"><strong id="score-o">0</strong><span>Player O</span></div>
+      <div class="stat"><strong id="score-draw">0</strong><span>Draws</span></div>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn" id="mode-toggle">Mode: 2 Players</button>
+      <button class="btn btn-primary" id="reset-btn">New Round</button>
+    </div>
+
+    <div class="panel">
+      <div class="board" id="board"></div>
+    </div>
+
+    <p class="howto"><strong id="turn-indicator">Player X's turn</strong> — click any empty square. Switch to
+      vs CPU mode any time from the button above.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

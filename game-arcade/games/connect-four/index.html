@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect Four — The Arcade Wing</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-topbar">
+    <a class="back-link" href="../../index.html">&larr; Back to Arcade</a>
+    <div class="game-title"><span class="icon">🔴</span> Connect Four</div>
+    <div style="width:110px"></div>
+  </div>
+
+  <div class="game-stage">
+    <div class="hud">
+      <div class="stat"><strong id="score-r">0</strong><span>Red</span></div>
+      <div class="stat"><strong id="score-y">0</strong><span>Yellow</span></div>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn btn-primary" id="reset-btn">New Round</button>
+    </div>
+
+    <div class="panel">
+      <div class="board" id="board"></div>
+    </div>
+
+    <p class="howto"><strong id="turn-indicator">Red's turn</strong> — click a column to drop your disc.
+      First to line up four in a row (any direction) wins.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors — The Arcade Wing</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-topbar">
+    <a class="back-link" href="../../index.html">&larr; Back to Arcade</a>
+    <div class="game-title"><span class="icon">✊</span> Rock Paper Scissors</div>
+    <div style="width:110px"></div>
+  </div>
+
+  <div class="game-stage">
+    <div class="hud">
+      <div class="stat"><strong id="score-you">0</strong><span>You</span></div>
+      <div class="stat"><strong id="score-cpu">0</strong><span>CPU</span></div>
+    </div>
+
+    <div class="panel rps-panel">
+      <div class="rps-face">
+        <div class="rps-choice" id="you-choice">❔</div>
+        <span class="mono">You</span>
+      </div>
+      <div class="rps-vs mono">VS</div>
+      <div class="rps-face">
+        <div class="rps-choice" id="cpu-choice">❔</div>
+        <span class="mono">CPU</span>
+      </div>
+    </div>
+
+    <p class="howto" id="result-line">First to 5 wins takes the match. Choose your move below.</p>
+
+    <div class="controls-row" id="choices">
+      <button class="btn rps-btn" data-choice="rock">✊ Rock</button>
+      <button class="btn rps-btn" data-choice="paper">✋ Paper</button>
+      <button class="btn rps-btn" data-choice="scissors">✌️ Scissors</button>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn" id="reset-btn">Reset Match</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

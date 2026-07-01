@@ -1,0 +1,13 @@
+:root{ --violet: #8b7fd6; }
+
+#player-select .btn[data-active="true"]{
+  background: var(--teal);
+  color: var(--bg-deep);
+  border-color: var(--teal);
+}
+
+.token-btn{
+  cursor: pointer;
+}
+
+#dice-value{ color: var(--amber); font-weight: 700; }

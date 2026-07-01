@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pong — The Arcade Wing</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-topbar">
+    <a class="back-link" href="../../index.html">&larr; Back to Arcade</a>
+    <div class="game-title"><span class="icon">🏓</span> Pong</div>
+    <div style="width:110px"></div>
+  </div>
+
+  <div class="game-stage">
+    <div class="hud">
+      <div class="stat"><strong id="score-you">0</strong><span>You</span></div>
+      <div class="stat"><strong id="score-cpu">0</strong><span>CPU</span></div>
+    </div>
+
+    <div class="panel">
+      <canvas id="board" width="560" height="360"></canvas>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn btn-primary" id="start-btn">Start</button>
+    </div>
+
+    <p class="howto">Move your paddle with the <strong>mouse</strong>, <strong>touch drag</strong>, or
+      <strong>arrow keys</strong>. First to 7 points wins.</p>
+  </div>
+</div>
+
+<div class="overlay hidden" id="over-overlay">
+  <div class="overlay-card">
+    <h2 id="over-title">Game Over</h2>
+    <p id="over-score"></p>
+    <button class="btn btn-primary" id="over-restart">Play Again</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
